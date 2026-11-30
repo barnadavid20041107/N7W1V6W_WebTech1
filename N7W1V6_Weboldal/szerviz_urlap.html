@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Motor szerviz űrlap - N7W1V6</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .sikeres-uzenet {
+            background-color: #dcfce7;
+            border: 1px solid #16a34a;
+            color: #14532d;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-top: 16px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header class="top-header">
+        <img src="https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?auto=format&fit=crop&w=1200&q=80" alt="Motorozás úton" class="hero-banner">
+        <h1 style="margin: 0; font-size: 26px;">Motorkerékpár szerviz és átalakítási űrlap</h1>
+    </header>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="index.html">Főoldal</a></li>
+            <li><a href="modellek.html">Modellek és adatok</a></li>
+            <li><a href="szerviz_urlap.html" class="active">Szerviz űrlap</a></li>
+            <li><a href="video.html">Műhely videó</a></li>
+            <li><a href="json_adatok.html">JSON / AJAX flottalista</a></li>
+        </ul>
+    </nav>
+
+    <div class="grid-layout">
+        <main>
+            <section class="content-section">
+                <h2>Műhelyigény beküldése</h2>
+
+                <form id="szervizForm" novalidate>
+                    <div class="form-group">
+                        <label for="motorNev">Motor típusa és évjárata *:</label>
+                        <input type="text" id="motorNev" name="motorNev" placeholder="pl. Kawasaki KLE 500 (1994)">
+                        <div class="error-msg" id="errMotorNev"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="alkatresz">Választott fő alkatrész / téma (adatlista):</label>
+                        <input type="text" id="alkatresz" name="alkatresz" list="alkatreszLista" placeholder="Válasszon vagy írjon be">
+                        <datalist id="alkatreszLista">
+                            <option value="Lánc és lánckerék szett"></option>
+                            <option value="Karburátor tisztítás és szinkron"></option>
+                            <option value="Első teleszkóp felújítás"></option>
+                            <option value="Bukócső / fém alkatrész gyártás"></option>
+                        </datalist>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Felhasználási mód (rádiógomb *):</label>
+                        <label style="display: inline; font-weight: normal; margin-right: 14px;">
+                            <input type="radio" name="hasznalat" value="Terep"> Terep
+                        </label>
+                        <label style="display: inline; font-weight: normal; margin-right: 14px;">
+                            <input type="radio" name="hasznalat" value="Túra"> Túra
+                        </label>
+                        <label style="display: inline; font-weight: normal;">
+                            <input type="radio" name="hasznalat" value="Városi"> Városi
+                        </label>
+                        <div class="error-msg" id="errHasznalat"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Elvégzendő munkák (jelölőnégyzet):</label>
+                        <label style="display: inline; font-weight: normal; margin-right: 12px;">
+                            <input type="checkbox" name="munka" value="Olajcsere"> Olajcsere
+                        </label>
+                        <label style="display: inline; font-weight: normal; margin-right: 12px;">
+                            <input type="checkbox" name="munka" value="Fékellenőrzés"> Fékellenőrzés
+                        </label>
+                        <label style="display: inline; font-weight: normal;">
+                            <input type="checkbox" name="munka" value="Hegesztés"> Hegesztés
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="szin">Váz / idom jelölőszín:</label>
+                        <input type="color" id="szin" name="szin" value="#e11d48" style="width: 80px; height: 40px; padding: 2px;">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="datum">Tervezett időpont *:</label>
+                        <input type="date" id="datum" name="datum">
+                        <div class="error-msg" id="errDatum"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="megjegyzes">Hibaleírás / megjegyzés (több soros *):</label>
+                        <textarea id="megjegyzes" name="megjegyzes" rows="4" placeholder="Írd le a tapasztalt tüneteket vagy kéréseket..."></textarea>
+                        <div class="error-msg" id="errMegjegyzes"></div>
+                    </div>
+
+                    <button type="submit" class="btn">Űrlap ellenőrzése és elküldése</button>
+                    <button type="reset" class="btn btn-secondary" id="resetGomb">Alaphelyzet</button>
+                </form>
+
+                <div class="sikeres-uzenet" id="sikeresBox"></div>
+            </section>
+        </main>
+
+        <aside class="sidebar-aside">
+            <h3>Kötelező teendők sorszámozott listája</h3>
+            <ol>
+                <li>Add meg a motor pontos típusát.</li>
+                <li>Válaszd ki a felhasználási módot.</li>
+                <li>Állíts be tervezett dátumot.</li>
+                <li>Írd le röviden a feladatot.</li>
+            </ol>
+        </aside>
+    </div>
+
+    <footer class="site-footer">
+        <p>N7W1V6 – Szerviz űrlap | <a href="video.html">Következő oldal: Műhely videó &raquo;</a></p>
+    </footer>
+
+    <script>
+        const form = document.getElementById("szervizForm");
+
+        function hibaBeallit(inputElem, hibaElem, uzenet) {
+            if (inputElem) {
+                inputElem.classList.add("error-border");
+            }
+            hibaElem.textContent = uzenet;
+        }
+
+        function hibaTorol(inputElem, hibaElem) {
+            if (inputElem) {
+                inputElem.classList.remove("error-border");
+            }
+            hibaElem.textContent = "";
+        }
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            let vanHiba = false;
+
+            const motorInput = document.getElementById("motorNev");
+            const errMotor = document.getElementById("errMotorNev");
+            if (motorInput.value.trim().length < 3) {
+                hibaBeallit(motorInput, errMotor, "Hiba: add meg a motor típusát (legalább 3 karakter)!");
+                vanHiba = true;
+            } else {
+                hibaTorol(motorInput, errMotor);
+            }
+
+            const hasznalatValasztott = document.querySelector('input[name="hasznalat"]:checked');
+            const errHasznalat = document.getElementById("errHasznalat");
+            if (!hasznalatValasztott) {
+                errHasznalat.textContent = "Hiba: válassz ki egy felhasználási módot!";
+                vanHiba = true;
+            } else {
+                errHasznalat.textContent = "";
+            }
+
+            const datumInput = document.getElementById("datum");
+            const errDatum = document.getElementById("errDatum");
+            if (!datumInput.value) {
+                hibaBeallit(datumInput, errDatum, "Hiba: a tervezett dátum megadása kötelező!");
+                vanHiba = true;
+            } else {
+                hibaTorol(datumInput, errDatum);
+            }
+
+            const megjInput = document.getElementById("megjegyzes");
+            const errMegj = document.getElementById("errMegjegyzes");
+            if (megjInput.value.trim().length < 5) {
+                hibaBeallit(megjInput, errMegj, "Hiba: írj legalább 5 karakteres leírást!");
+                vanHiba = true;
+            } else {
+                hibaTorol(megjInput, errMegj);
+            }
+
+            const sikeresBox = document.getElementById("sikeresBox");
+            if (!vanHiba) {
+                sikeresBox.style.display = "block";
+                sikeresBox.innerHTML =
+                    "<strong>Sikeres ellenőrzés!</strong> Rögzítve: <strong>" +
+                    motorInput.value.trim() +
+                    "</strong> (" +
+                    hasznalatValasztott.value +
+                    ", dátum: " +
+                    datumInput.value +
+                    ").";
+            } else {
+                sikeresBox.style.display = "none";
+            }
+        });
+
+        document.getElementById("resetGomb").addEventListener("click", function () {
+            document.querySelectorAll(".error-border").forEach(el => el.classList.remove("error-border"));
+            document.querySelectorAll(".error-msg").forEach(el => (el.textContent = ""));
+            document.getElementById("sikeresBox").style.display = "none";
+        });
+    </script>
+</body>
+</html>

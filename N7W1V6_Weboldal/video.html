@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Műhely videó vezérlés - N7W1V6</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="top-header">
+        <h1 style="margin: 0; font-size: 26px;">Motorkerékpár videó – JavaScript vezérlés</h1>
+    </header>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="index.html">Főoldal</a></li>
+            <li><a href="modellek.html">Modellek és adatok</a></li>
+            <li><a href="szerviz_urlap.html">Szerviz űrlap</a></li>
+            <li><a href="video.html" class="active">Műhely videó</a></li>
+            <li><a href="json_adatok.html">JSON / AJAX flottalista</a></li>
+        </ul>
+    </nav>
+
+    <div class="grid-layout">
+        <main>
+            <section class="content-section">
+                <h2>Videólejátszó gombos vezérléssel</h2>
+
+                <video id="motoVideo" width="100%" controls style="max-width: 680px; border-radius: 6px; background: #000;">
+                    <source src="muhely.mp4" type="video/mp4">
+                    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+                    A böngésző nem támogatja a HTML5 videó elemet.
+                </video>
+
+                <div style="margin-top: 14px;">
+                    <button type="button" class="btn" onclick="lejatszas()">Lejátszás</button>
+                    <button type="button" class="btn btn-secondary" onclick="szunet()">Szünet</button>
+                    <button type="button" class="btn" onclick="lassitas()">0.5x sebesség</button>
+                    <button type="button" class="btn" onclick="normalSebesseg()">1.0x sebesség</button>
+                    <button type="button" class="btn" onclick="gyorsitas()">1.5x sebesség</button>
+                    <button type="button" class="btn btn-secondary" onclick="teljesKepernyo()">Teljes képernyő</button>
+                </div>
+
+                <p id="videoAllapot" style="margin-top: 10px; font-weight: bold;"></p>
+            </section>
+        </main>
+
+        <aside class="sidebar-aside">
+            <h3>JS vezérlő funkciók</h3>
+            <ul>
+                <li><code>play()</code> és <code>pause()</code></li>
+                <li><code>playbackRate</code> módosítás</li>
+                <li><code>requestFullscreen()</code></li>
+            </ul>
+        </aside>
+    </div>
+
+    <footer class="site-footer">
+        <p>N7W1V6 – Videó modul | <a href="json_adatok.html">Következő oldal: JSON / AJAX flottalista &raquo;</a></p>
+    </footer>
+
+    <script>
+        const vid = document.getElementById("motoVideo");
+        const allapot = document.getElementById("videoAllapot");
+
+        function lejatszas() {
+            vid.play();
+            allapot.textContent = "Állapot: Lejátszás (" + vid.playbackRate + "x)";
+        }
+
+        function szunet() {
+            vid.pause();
+            allapot.textContent = "Állapot: Szüneteltetve";
+        }
+
+        function lassitas() {
+            vid.playbackRate = 0.5;
+            allapot.textContent = "Sebesség: 0.5x";
+        }
+
+        function normalSebesseg() {
+            vid.playbackRate = 1.0;
+            allapot.textContent = "Sebesség: 1.0x";
+        }
+
+        function gyorsitas() {
+            vid.playbackRate = 1.5;
+            allapot.textContent = "Sebesség: 1.5x";
+        }
+
+        function teljesKepernyo() {
+            if (vid.requestFullscreen) {
+                vid.requestFullscreen();
+            }
+        }
+    </script>
+</body>
+</html>

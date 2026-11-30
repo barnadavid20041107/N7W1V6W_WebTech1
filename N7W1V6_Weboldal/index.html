@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Motorkerékpárok és Műhelytechnika - N7W1V6</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        #animBox {
+            background-color: #fff1f2;
+            border-left: 5px solid #e11d48;
+            padding: 12px 16px;
+            border-radius: 4px;
+            margin-top: 12px;
+        }
+        .highlight-tag {
+            color: #be123c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header class="top-header">
+        <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1200&q=80" alt="Motorkerékpár a műhely előtt" class="hero-banner">
+        <h1 style="margin: 0; font-size: 28px;">Motorkerékpárok és Műhelytechnika – N7W1V6</h1>
+        <p style="margin: 6px 0 0 0; color: #cbd5e1;">Kétkerekűek, hajtáslánc, karburálás és házi fémfeldolgozás</p>
+    </header>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="index.html" class="active">Főoldal</a></li>
+            <li><a href="modellek.html">Modellek és adatok</a></li>
+            <li><a href="szerviz_urlap.html">Szerviz űrlap</a></li>
+            <li><a href="video.html">Műhely videó</a></li>
+            <li><a href="json_adatok.html">JSON / AJAX flottalista</a></li>
+        </ul>
+    </nav>
+
+    <div class="grid-layout">
+        <main>
+            <section class="content-section" id="bevezeto">
+                <h2>Témakör áttekintése</h2>
+                <p>
+                    Ez a weboldal a <span class="highlight-tag">motorkerékpárok</span> szerkezeti felépítésével, áttételezésével és műhelyi karbantartásával foglalkozik. Legyen szó terepes enduróról vagy mindennapi ingázómotorról, a pontos beállítás és a megbízható alkatrészek kulcsfontosságúak.
+                </p>
+
+                <article class="card-article">
+                    <h3>Hajtáslánc és áttétel hangolás</h3>
+                    <p>
+                        A lánckerék-áttétel módosítása közvetlenül befolyásolja a gyorsulást és a végsebességet. Rövidebb áttétellel élénkebb reakciót kapunk terepen, míg hosszabb áttétellel alacsonyabb fordulaton tartható az utazósebesség.
+                    </p>
+                </article>
+
+                <div style="margin-top: 16px;">
+                    <button type="button" class="btn" id="animGomb">jQuery infópanel ki/be</button>
+                    <button type="button" class="btn btn-secondary" id="ujElemGomb">Új műhelytipp hozzáadása</button>
+                </div>
+
+                <div id="animBox">
+                    <strong>Műhelytipp:</strong> Láncfeszesség ellenőrzése előtt mindig állítsd a motort vízszintes talajra, és vizsgáld meg a lánc legfeszesebb pontját.
+                </div>
+
+                <ul id="tippLista" style="margin-top: 14px;">
+                    <li>Olajcsere után ellenőrizd a szűrő és a leeresztőcsavar tömítettségét.</li>
+                    <li>Fékbetét- és tárcsavastagság rendszeres mérése.</li>
+                </ul>
+            </section>
+        </main>
+
+        <aside class="sidebar-aside">
+            <h3>Gyors navigáció</h3>
+            <p>Nézd meg a műszaki összehasonlítást vagy küldj be szervizigényt:</p>
+            <ul>
+                <li><a href="modellek.html">Modell-összehasonlító táblázat</a></li>
+                <li><a href="szerviz_urlap.html">Interaktív szerviz űrlap</a></li>
+                <li><a href="video.html">Műhelyvideó vezérléssel</a></li>
+                <li><a href="json_adatok.html">JSON adatok betöltése AJAX-szal</a></li>
+            </ul>
+        </aside>
+    </div>
+
+    <footer class="site-footer">
+        <p>Készítette: <strong>Barna Dávid N7W1V6</strong> | Web technológiák 1 – Féléves projekt (2026)</p>
+        <p><a href="modellek.html">Következő oldal: Modellek és adatok &raquo;</a></p>
+    </footer>
+
+    <script>
+        $(document).ready(function () {
+            $("#animGomb").on("click", function () {
+                $("#animBox").slideToggle(400);
+            });
+
+            $("#ujElemGomb").on("click", function () {
+                const ujSor = $("<li></li>").text("Karburátor szinkron és szívócsonk-vizsgálat hidegindítás előtt.");
+                ujSor.css("color", "#1d4ed8").hide().appendTo("#tippLista").fadeIn(350);
+            });
+        });
+    </script>
+</body>
+</html>
