@@ -1,0 +1,27 @@
+{
+  "muhely": "N7W1V6 Moto & Műhely",
+  "datum": "2026-12-01",
+  "motorok": [
+    {
+      "tipus": "KLE 500 (GPZ 500 blokkal)",
+      "kategoria": "Enduro / Terep",
+      "evjarat": 1994,
+      "loero": 50,
+      "allapot": "Átalakított terepmotor"
+    },
+    {
+      "tipus": "YBR 125 ED",
+      "kategoria": "Túramotor / Városi",
+      "evjarat": 2006,
+      "loero": 12,
+      "allapot": "150cc big bore tuning alatt"
+    },
+    {
+      "tipus": "XT 600 E",
+      "kategoria": "Egyhengeres Enduro",
+      "evjarat": 1998,
+      "loero": 45,
+      "allapot": "Karburátor-beállítás kész"
+    }
+  ]
+}

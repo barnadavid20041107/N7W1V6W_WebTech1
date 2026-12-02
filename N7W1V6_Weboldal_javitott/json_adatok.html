@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>JSON és AJAX motorkerékpár adatok - N7W1V6</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <header class="top-header">
+        <h1 style="margin: 0; font-size: 26px;">JSON és AJAX – Motorkerékpár adatok</h1>
+    </header>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="index.html">Főoldal</a></li>
+            <li><a href="modellek.html">Modellek és adatok</a></li>
+            <li><a href="szerviz_urlap.html">Szerviz űrlap</a></li>
+            <li><a href="video.html">Műhely videó</a></li>
+            <li><a href="json_adatok.html" class="active">JSON / AJAX flottalista</a></li>
+        </ul>
+    </nav>
+
+    <div class="grid-layout">
+        <main>
+            <section class="content-section">
+                <h2>Külső JSON betöltése AJAX-szal (jQuery)</h2>
+                <button type="button" class="btn" id="ajaxBetoltGomb">motorok.json betöltése AJAX-szal</button>
+                <button type="button" class="btn btn-secondary" id="beagyazottJsonGomb">Beágyazott JSON megjelenítése</button>
+
+                <div id="jsonListaHelye" style="margin-top: 16px;"></div>
+            </section>
+        </main>
+
+        <aside class="sidebar-aside">
+            <h3>JSON adatforrás</h3>
+            <p>A <code>motorok.json</code> fájl tartalmazza a műhelyben szereplő motorkerékpárok típusát, kategóriáját, évjáratát és teljesítményét.</p>
+        </aside>
+    </div>
+
+    <footer class="site-footer">
+        <p>N7W1V6 – JSON / AJAX modul | <a href="index.html">Vissza a főoldalra</a></p>
+    </footer>
+
+    <script>
+        const beagyazottAdat = {
+            "muhely": "N7W1V6 Beágyazott JSON",
+            "motorok": [
+                { "tipus": "KLE 500 (GPZ 500 blokkal)", "kategoria": "Enduro / Terep", "evjarat": 1994, "loero": 50 },
+                { "tipus": "YBR 125 ED", "kategoria": "Túramotor / Városi", "evjarat": 2006, "loero": 12 }
+            ]
+        };
+
+        function kirajzolLista(adatObj) {
+            const $cel = $("#jsonListaHelye");
+            $cel.empty();
+            $cel.append("<h3>" + adatObj.muhely + "</h3>");
+
+            const $ul = $("<ul></ul>");
+            $.each(adatObj.motorok, function (_, item) {
+                const szoveg = item.tipus + " – " + item.kategoria + " (" + item.evjarat + ", " + item.loero + " LE)";
+                $ul.append($("<li></li>").text(szoveg));
+            });
+
+            $cel.append($ul);
+        }
+
+        $(document).ready(function () {
+            $("#ajaxBetoltGomb").on("click", function () {
+                $.ajax({
+                    url: "motorok.json",
+                    dataType: "json",
+                    success: function (data) {
+                        kirajzolLista(data);
+                    },
+                    error: function () {
+                        $("#jsonListaHelye").html(
+                            "<p class='error-msg'>Az AJAX kérés nem tudta beolvasni a motorok.json fájlt (helyi szerveren / XAMPP-on futtatva működik). Beágyazott JSON fallback aktív:</p>"
+                        );
+                        kirajzolLista(beagyazottAdat);
+                    }
+                });
+            });
+
+            $("#beagyazottJsonGomb").on("click", function () {
+                kirajzolLista(beagyazottAdat);
+            });
+        });
+    </script>
+</body>
+</html>
